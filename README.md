@@ -1,31 +1,39 @@
-# Blue Angel M9 for the Baofeng DM-32UV
+# Blue Angel M10 for the Baofeng DM-32UV
 
-Blue Angel combines multimode DM-32UV firmware with Mini TEXT for the UV-5R Mini running N40, an offline GPS map, and a customizable display. Mini_Media is the companion desktop browser editor for channels, zones, menus, maps, startup images, and sounds.
+Blue Angel is multimode firmware for the **Baofeng DM-32UV**. It includes offline GPS maps, customizable menus and display colors, and Mini TEXT messaging with a UV-5R Mini running N40. The UV-5R Mini uses its own firmware.
 
-**Hardware target:** Baofeng DM-32UV. **Release:** M9, build `9869ba4d-Mini9`. The UV-5R Mini uses its own firmware.
+**M10** · Build `9869ba4d-Mini10` · [Installation](#installation-and-recovery) · [Radio programming](#program-channels-zones-and-settings) · [Map setup](#build-and-program-a-map) · [Map legend and controls](#use-the-radio-map) · [Mini TEXT](#exchange-a-text-with-the-mini) · [Troubleshooting](#troubleshooting) · [Build from source](#building-from-source)
 
-[Installation](#installation-and-recovery) · [Radio programming](#program-channels-zones-and-settings) · [Map setup](#build-and-program-a-map) · [Mini TEXT](#exchange-a-text-with-the-mini) · [Troubleshooting](#troubleshooting) · [Building from source](#building-from-source)
+## New in M10
+
+Open **Tools → Map** to see the Mini_Media color legend in place of the old **Overview GPS** heading. It updates with the active sheet and its enabled layers. The GPS marker stays on the map.
+
+**Upgrading from M9?** Your saved maps work in M10 without rebuilding. Back up your codeplug, install the M10 firmware, and use the matching Mini_Media for future edits.
 
 ## Files you need
 
 | File | Use |
 | --- | --- |
-| [M9 firmware](firmware/DM32UV-Blue-Angel-M9.bin) | Load this application into the DM-32UV web flasher. |
+| [M10 firmware](DM32UV-Blue-Angel-M10.bin) | Load this application into the DM-32UV web flasher. |
 | [Mini_Media.html](Mini_Media.html) | Download the HTML file and open it locally in desktop Chrome or Edge. GitHub displays the source when you browse the file. |
-| [M9 source archive](DM32UV-Blue-Angel-M9-source.tar.gz) | Prepared firmware tree, editor sources, tests, and build instructions. |
-| [Release checksums](firmware/SHA256SUMS.txt) | Verify the downloaded binary and companion files. |
+| [M10 source archive](DM32UV-Blue-Angel-M10-source.tar.gz) | Prepared firmware tree, editor sources, tests, and build instructions. |
+| [User guide](BLUE-ANGEL.md) | Detailed instructions for setup, maps, Mini TEXT and media. |
+| [Release checksums](SHA256SUMS.txt) | Verify the downloaded binary and companion files. |
+
+On GitHub, open a file above and choose **Download raw file** to save it. You can also use **Code → Download ZIP** and extract the files before opening them.
 
 The firmware image and a saved codeplug both use the `.bin` extension. The web flasher installs the firmware image. Mini_Media opens and writes the codeplug, which holds your programmed channels and settings.
 
 ## Features and compatibility
 
-| Feature | What M9 provides |
+| Feature | What M10 provides |
 | --- | --- |
 | Digital voice | D-STAR DV simplex, M17 with Codec 2, YSF C4FM V/D-1, DN and VW, conventional NXDN48 and NXDN96, P25 Phase 1 conventional and trunked operation, and DMR voice, contacts and talkgroups. D-STAR and M17 are experimental upstream. YSF voice and P25 trunking still need on-air checks on this build. |
 | Analog | FM voice, CTCSS/DCS, channel and VFO scanning, broadcast FM, and receive-only AM including aviation. |
+| Offline maps | Build a road and contour map from four corners in Mini_Media. Follow GPS, pan and zoom, save landmarks and export your trail. The M10 legend identifies the enabled layers. |
 | DM-32UV controls | The DM-32UV menus, programmable keys, GPS/APRS and radio programming interface come from the multimode project. Factory key assignments and saved codeplugs can differ. |
 | Programmable storage | Up to 1,024 channels, 68 zones and 1,024 editable contacts. The callsign lookup database is separate. Baofeng advertises 4,000 channels, 250 zones and 50,000 digital contacts for factory firmware. |
-| Other factory functions | M9 has no established equivalent for the ten-hour recorder, fall alarm or automatic NOAA weather alert. DMR replay handles recent audio. Factory feature parity is incomplete. |
+| Other factory functions | M10 has no established equivalent for the ten-hour recorder, fall alarm or automatic NOAA weather alert. DMR replay handles recent audio. Factory feature parity is incomplete. |
 | Mini differences | Mini TEXT keeps 12 recent entries, compared with 256 on N40. Text transmissions use the DM-32UV's lowest calibrated power. The fresh display setting dims after 5 seconds and turns off after 10. The DM-32UV uses its own keypad layout, battery display and channel editor. |
 
 Use the factory firmware if you need the recorder, fall alarm, weather alerts or full factory codeplug capacity. The upstream project keeps D-STAR in this configuration with the embedded HTTP service and single-frequency repeater switched off. [Factory specifications](https://www.baofengradio.com/products/dm-32uv) · [Multimode firmware and current RF test notes](https://github.com/donttellmeimcute/DM32-nxdn-p25/tree/9869ba4dbf5add101c35e22b0d339fbf16e04f46)
@@ -33,15 +41,15 @@ Use the factory firmware if you need the recorder, fall alarm, weather alerts or
 ## Installation and recovery
 
 1. Save the factory codeplug and a full backup for this specific radio. Keep the backup and the original firmware on your computer. Check the radio model and hardware revision against the flasher's identification.
-2. Open the flasher in desktop Chrome or Edge, select **Baofeng DM-32UV**, and choose **Use my own firmware build**. Select `DM32UV-Blue-Angel-M9.bin` from the extracted package. Use the file's SHA-256 in `SHA256SUMS.txt` to verify the original download. [DM-32UV web flasher](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/flash/index.html)
+2. Open the flasher in desktop Chrome or Edge, select **Baofeng DM-32UV**, and choose **Use my own firmware build**. Verify the downloaded binary against [SHA256SUMS.txt](SHA256SUMS.txt), then select `DM32UV-Blue-Angel-M10.bin`. [DM-32UV web flasher](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/flash/index.html)
 3. Follow the flasher's backup and codec steps. The package contains a codec-free application. Keep the DM-32UV's own AMBE codec or let the flasher extract the matching codec from your factory file. Digital modes that use AMBE need that step for voice.
-4. On first boot, check the build ID **9869ba4d-Mini9** in the radio information. To activate the theme on an existing setup, choose **Blue Angel** under **Settings → Display → Visual style**, with the dark theme and default accent. A previously installed custom startup picture takes priority.
+4. On first boot, check the build ID **9869ba4d-Mini10** in the radio information. To activate the theme on an existing setup, choose **Blue Angel** under **Settings → Display → Visual style**, with the dark theme and default accent. A previously installed custom startup picture takes priority.
 5. Program DM-32UV channels, zones, contacts and talkgroups in Mini_Media under **Radio programming**. For recovery, use the flasher's restore option with this radio's saved backup. [DM-32UV codeplug editor](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/codeplug/)
-  
-To check your firmware download on Windows, run the following command from the extracted release folder and compare its output with SHA256SUMS.txt.
+
+On Windows, run this command in the folder containing the downloaded firmware. Compare the result with the first line of [SHA256SUMS.txt](SHA256SUMS.txt) before flashing.
 
 ```powershell
-Get-FileHash .\DM32UV-Blue-Angel-M9.bin -Algorithm SHA256
+Get-FileHash .\DM32UV-Blue-Angel-M10.bin -Algorithm SHA256
 ```
 
 After installation, close the flasher so Mini_Media can use the programming port. Read the radio and save its codeplug before making your first edits.
@@ -60,7 +68,7 @@ On the Home screen, **Down** selects the next channel in the zone’s programmed
 
 ## Move a Tools action to the main menu
 
-1. Install the included M9 firmware on the DM-32UV and open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio**, or choose **Open File** for an existing codeplug.
+1. Install the included M10 firmware on the DM-32UV and open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio**, or choose **Open File** for an existing codeplug.
 2. Open **Settings menu**. Under **Main menu**, select **Mini TEXT** or another action in **Inside Tools** and click **Move to main menu**. If Mini TEXT currently appears only inside Messages, use **Show Mini TEXT in → Main menu**.
 3. Select an action in **On the main menu** and use **Move up** or **Move down** to order the moved actions. **Move back to Tools** returns it to Tools. **Undo** and **Redo** also work.
 4. Choose **Write to Radio** to apply the layout, or **Save → Codeplug File (.bin)** to keep a copy. On the radio, open the main menu and scroll past **Settings**. The first three moved actions also open with **8**, **9** and **0**.
@@ -84,7 +92,7 @@ In **Mini_Media → Radio programming → Display**, choose the display mode. In
 
 ## Build and program a map
 
-1. Install M9 and open the matching **Mini_Media.html** in desktop Chrome or Edge. Choose **Radio programming → Read from Radio** and save a backup. Open **Maps** and select **Overview**.
+1. Install M10 and open the matching **Mini_Media.html** in desktop Chrome or Edge. Choose **Radio programming → Read from Radio** and save a backup. Open **Maps** and select **Overview**.
 2. Enter one **latitude, longitude** pair for each corner in decimal degrees. Use negative numbers for south and west. You can paste a pair into a row, paste all four rows, or choose **Import corners** for a CSV or text file. **Example CSV** downloads a working example. **Save corners** saves your own selection.
 3. Choose **Download & build map**. Mini_Media requests road data and terrain elevations, calculates contours at 10-metre intervals, and clips the lines to the four sides. You can change the interval under **Layers and contour spacing**. Flat areas may need a smaller interval.
 4. Inspect the preview for roads and brown contour lines. Pan by dragging, zoom with the buttons, or choose **Fit map**. Shift-drag to select a new rectangle, then rebuild. Editing the form leaves the previous map in place until a build succeeds.
@@ -116,37 +124,64 @@ For automatic downloads the browser requests [OpenFreeMap](https://openfreemap.o
 
 **Overview and detail.** Overview holds up to 6 MB and Local detail up to 1.2 MB. Both share storage with the DMR ID database. Large areas show fewer streets, so add a second **Local detail** sheet with a tighter set of corners for a town or trail. The radio selects it at close zoom when it contains the center. For a tilted area, save the corner CSV if you want to edit it later. The radio stores the clipped lines and their rectangular extent.
 
-**Existing maps.** Under **Open an existing sheet or whole region**, choose **Open map file** to keep using an M6–M9 **.bamap** or open an entire regional PBF or GeoJSON. Use **Export built sheet** to save a reusable map. To crop a regional file to the four corners, select it under **Map files** instead.
+**Existing maps.** Under **Open an existing sheet or whole region**, choose **Open map file** to keep using an M6–M10 **.bamap** or open an entire regional PBF or GeoJSON. Use **Export built sheet** to save a reusable map. To crop a regional file to the four corners, select it under **Map files** instead.
 
 **Landmarks and backups.** Expand **Landmarks** to enter a name and coordinates or import CSV or GPX waypoints. CSV uses **name, latitude, longitude**. The radio holds 64 programmed landmarks and eight additional marks created on the radio. **Save → Codeplug File (.bin)** keeps both sheets, landmarks and display preferences on the computer.
 
 ## Use the radio map
 
-Open **Tools → Map** to center on your current GPS fix and follow movement. While waiting for a fix, the radio shows the fitted sheet. The first valid fix centers the map unless you have already panned or pressed **0**. Panning or fitting pauses GPS following. **0** fits the saved overview to the screen, or the detail map if that is the only sheet. **1** zooms in and **3** zooms out. Use the arrows to pan, or **4/6** for left/right. **5** centers on your GPS position and follows it when a fix is available. If you see **Outside map: 0 Fit**, press **0** to return to the programmed area. At local scale the radio uses the detail sheet when it covers the view center. The map works offline.
+Open **Tools → Map**. The radio follows your GPS position as soon as it has a fix. While it waits, it shows the whole saved area. Panning or pressing **0** pauses GPS following, even if the first fix arrives later. At close zoom, the radio switches to the detail sheet when it covers the center of the view.
 
-Press **OK** to choose a heard station, an uploaded landmark, or a saved mark. With a GPS fix, a dashed line, distance in metres and bearing in degrees point toward the destination. Choosing a live station follows its reports by callsign or ID. The destination survives power-off. Choose **Stop navigation** to clear it. **Mark this point** saves your GPS position. Hold a saved mark to delete it.
+### Map legend
+
+The top of the screen shows a color sample beside each enabled map key. The samples match the lines on the active overview or detail sheet.
+
+| Color | Map key |
+| --- | --- |
+| Orange | Main roads |
+| Gray | Streets |
+| Green | Trails |
+| Blue | Water |
+| Brown | Contours |
+
+With all five keys enabled, **Main roads** shortens to **Main** to fit the display. Day and night monochrome modes keep the labels and use the selected contrast. To change the visible layers, open **Mini_Media → Maps → Layers and contour spacing**, rebuild the sheet, and write it to the radio.
+
+The **GPS** marker shows your position. While waiting for a fix, look for **No GPS** beside the scale. **No base map**, **Tile error** and **Outside map: 0 Fit** temporarily take priority over the legend. See [Troubleshooting](#troubleshooting).
+
+### Map controls
+
+| Key | Action |
+| --- | --- |
+| **0** | Fit the entire overview, or the detail sheet if it is the only map. |
+| **1** / **3** | Zoom in / out. |
+| **Arrows** | Pan in the selected direction. |
+| **4** / **6** | Pan left / right. |
+| **5** | Recenter on the current GPS fix and resume following. |
+| **OK** | Open the destination and saved marks menu. |
+
+Choose a heard station, an uploaded landmark, or a saved mark as your destination. With a GPS fix, a dashed line, distance in metres and bearing in degrees point toward the destination. Choosing a live station follows its reports by callsign or ID. The destination survives power-off. Choose **Stop navigation** to clear it. **Mark this point** saves your GPS position. Hold a saved mark to delete it.
 
 The map shows up to eight recently heard stations with positions. For analog APRS and DMR GPS, use the radio’s existing APRS and Position settings. For conventional P25, **Maps → P25 position reporting** enables an interval from 15 seconds to 5 minutes. Select the active P25 channel or a dedicated programmed conventional P25 channel. The P25 engine must be listening on idle conventional P25 for automatic P25 reports. The option defaults to **Off**. Reports use unconfirmed Phase 1 packet data with location SAP 48 and a checksummed NMEA sentence. The radio skips protected P25 channels for these clear location reports. T-REX proprietary beacon, encrypted location and map-file interoperability have not been established.
 
-With GPS enabled, M9 logs movement in a rolling trail of up to 224 points. A partial trail block is checkpointed about once per minute as you move. **Read from Radio → Maps → Export trail GPX** exports the saved trail. Use **Export GPX** or **Export CSV** in Landmarks for programmed waypoints.
+With GPS enabled, M10 logs movement in a rolling trail of up to 224 points. A partial trail block is checkpointed about once per minute as you move. **Read from Radio → Maps → Export trail GPX** exports the saved trail. Use **Export GPX** or **Export CSV** in Landmarks for programmed waypoints.
 
 The requested display and navigation behaviors were implemented from the demonstrations and project description. Map data is © OpenStreetMap contributors. [T-REX project](https://t-rex-website.onrender.com/index.html) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
 
 ## Set the boot image duration
 
-1. Install M9, then open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, select **Read from Radio** or open a saved codeplug.
+1. Install M10, then open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, select **Read from Radio** or open a saved codeplug.
 2. Go to **Settings menu → Boot image duration**. Choose **Skip image** or **0.5 to 10 seconds** in half-second increments. The default is **1 second**. The **Set boot image duration** button under **Firmware media** opens the same setting.
 3. Select **Write to Radio** and power-cycle the radio to see the change. **Save → Codeplug File (.bin)** keeps it in a file for later. You can change the duration without flashing the firmware again.
 
 ## Change the startup photo or sounds
 
-**Use your own photo.** With M9 installed, open the matching **Mini_Media.html** in desktop Chrome or Edge. Choose **Radio programming → Read from Radio**, open the **Radio** tab, and choose the original PNG, JPEG or WebP under **Startup image**. The preview shows the scaled photo and colors. Choose **Write to Radio**, wait for verification, and power-cycle. You can change the photo again without reflashing.
+**Use your own photo.** With M10 installed, open the matching **Mini_Media.html** in desktop Chrome or Edge. Choose **Radio programming → Read from Radio**, open the **Radio** tab, and choose the original PNG, JPEG or WebP under **Startup image**. The preview shows the scaled photo and colors. Choose **Write to Radio**, wait for verification, and power-cycle. You can change the photo again without reflashing.
 
 **Use the built-in Blue Angel photo.** If an older codeplug photo is installed, go to the same **Startup image** field and choose **Restore built-in startup screen**, then write the codeplug to the radio. Select the **Blue Angel** visual style and set **Boot image duration** above zero.
 
-**Personalize a firmware file.** Open **Firmware media**, select the original M9 binary, choose **Startup photo**, and open your source picture. Select **Save DM-32UV firmware** and install the personalized binary. A programmed codeplug startup image takes precedence. M9 Mini_Media can import media from a personalized M1–M9 binary or a supported UV-5R Mini image. For an older personalized photo, import the original picture again for the best detail.
+**Personalize a firmware file.** Open **Firmware media**, select the original M10 binary, choose **Startup photo**, and open your source picture. Select **Save DM-32UV firmware** and install the personalized binary. A programmed codeplug startup image takes precedence. M10 Mini_Media can import media from a personalized M1–M10 binary or a supported UV-5R Mini image. For an older personalized photo, import the original picture again for the best detail.
 
-M9 enlarges the photo to fit the visible screen while preserving its proportions and full color in both day and night modes. A square photo grows from 128 × 128 to **220 × 220**. A photo programmed through the Radio tab can use **220 × 310** pixels. Firmware artwork has **220 × 260** pixels available because it shares the screen with the owner and version lines. Use a vertical photo close to 22∶31 for maximum coverage through the Radio tab. Other shapes leave a margin so the whole picture stays visible. M9 scales existing M8 codeplug photos automatically. If your custom picture was embedded only in your old firmware, import it before flashing the new personalized file.
+M10 enlarges the photo to fit the visible screen while preserving its proportions and full color in both day and night modes. A square photo grows from 128 × 128 to **220 × 220**. A photo programmed through the Radio tab can use **220 × 310** pixels. Firmware artwork has **220 × 260** pixels available because it shares the screen with the owner and version lines. Use a vertical photo close to 22∶31 for maximum coverage through the Radio tab. Other shapes leave a margin so the whole picture stays visible. M10 scales existing M8 and M9 codeplug photos automatically. If your custom picture was embedded only in your old firmware, import it before flashing the new personalized file.
 
 The other media slots hold a startup sound, four keypad sounds, incoming and delivered text sounds, and four FM roger tones. Local recordings are resampled to 4 kHz to fit program flash. Choose **Key sound** or **FM roger** inside Mini TEXT.
 
@@ -159,7 +194,9 @@ The other media slots hold a startup sound, four keypad sounds, incoming and del
 | The editor cannot connect | Open the downloaded HTML in desktop Chrome or Edge. Close other programs using the programming cable, power on the radio, and select its port. |
 | FM works but AMBE digital voice is silent | Check the matching codec step in the flasher, then confirm channel mode and signaling settings. Keep the original radio backup for recovery. |
 | A Mini text never shows **Delivered** | Open Mini TEXT on both radios, confirm matching analog simplex settings, and try a short preset with scanning and dual watch off. The native Messages inbox handles DMR/APRS. |
-| The map shows **No base map** | Read the radio in M9 Mini_Media, open **Maps**, and check both slots. If empty, enter four corners and choose **Download & build map**, or open a saved sheet. Once the preview shows the map, choose **Write to radio** and wait for verification. Reopen **Tools → Map**. |
+| The legend is missing a layer | Check the active sheet and its enabled layers in Mini_Media. If you changed the settings, rebuild the sheet and write it to the radio. |
+| The map shows **Tile error** | Reopen your saved sheet or rebuild it from its source, check the preview, then write it again and wait for verification. |
+| The map shows **No base map** | Read the radio in M10 Mini_Media, open **Maps**, and check both slots. If empty, enter four corners and choose **Download & build map**, or open a saved sheet. Once the preview shows the map, choose **Write to radio** and wait for verification. Reopen **Tools → Map**. |
 | The map shows **Outside map: 0 Fit**, or the preview was panned away | Press **0** on the radio or choose **Fit map** in Mini_Media. Use **5** when you want to follow your GPS position. |
 | The map shows roads but no navigation bearing | Enable GPS, obtain a fix, then choose a destination with **OK**. A peer needs to send a supported position report to appear. |
 | The street or terrain download fails | Use **Map files** for the missing source. A failed build leaves your previous map intact. |
@@ -169,20 +206,26 @@ The other media slots hold a startup sound, four keypad sounds, incoming and del
 
 ## Building from source
 
-For an exact M9 rebuild, unpack the prepared source archive and follow its `BUILD.txt`. It lists the pinned revisions, Linux prerequisites, C-SKY compiler, board flags, and host test commands. The archive also explains how to regenerate Mini_Media with the original release images.
-
-From a repository checkout with the upstream build dependencies and `csky-elf-` toolchain installed, the integration wrapper prepares a dedicated build directory, applies the Blue Angel changes, and builds the DM-32UV image:
+Download the [M10 source archive](DM32UV-Blue-Angel-M10-source.tar.gz). It contains the prepared firmware tree, Mini_Media sources, tests and `BUILD.txt`. On Linux, extract it into a separate directory and read the included build instructions.
 
 ```sh
-python3 tools/build_mini.py --help
-python3 tools/build_mini.py
+mkdir -p blue-angel-m10
+tar -xzf DM32UV-Blue-Angel-M10-source.tar.gz -C blue-angel-m10
+cd blue-angel-m10
+cat BUILD.txt
 ```
 
-The wrapper prints the application binary path on completion. [Build wrapper](tools/build_mini.py) · [Blue Angel integration](integration/mini/) · [Tests](tests/)
+The firmware build requires Python 3, GNU Make, a host C compiler and the RadioFoundry `csky-elf-` toolchain on your `PATH`. Run the board-specific `make` command from `BUILD.txt` inside `radio/`. The application image is `radio/build/dm32/rfoundry_dm32.bin`.
+
+The archive includes `tests/mini_map_assets.mjs` and `tests/mini_map_radio.c` for map and legend checks. Rebuilding Mini_Media requires the original M1 through M10 firmware images. The [ready-to-use editor](Mini_Media.html) is included in this repository.
 
 ## Verification
 
-Startup photo tests compare every LCD pixel with the expected scaled picture in color, day and night, check the first normal frame after the photo, and exercise both the firmware and codeplug import paths. The M9 binary passed the DM-32UV flasher’s image checks and the firmware task-stack check. Offline browser tests covered channel and zone edits, menu placement, map and display settings, and a simulated radio write/read. A live Wilmington download produced roads and contour lines in both the preview and the simulated LCD. A full Delaware OSM extract was tested as an overview in the editor and the radio renderer. Tests also exercised interrupted map writes, navigation persistence, trail storage, indexed LCD day/night polarity, seven mode colors, Mini TEXT acknowledgments, and P25 location packet encoding and decoding.
+- **Firmware** — The M10 binary passed the DM-32UV flasher’s image checks and the firmware task-stack check. Its SHA-256 is `f4d55f0d78152ef0778ab032e24b7613908ea0d5d8a85e68ce1a64feaf05cbd7`.
+- **Map display** — Simulator tests checked all 31 nonempty combinations of the five legend keys at a width of 220 pixels in color, day and night modes. They also checked the GPS marker, map warnings, panning and recentering.
+- **Map data** — Tests used an existing M9 map of Wilmington and a regional Delaware OpenStreetMap extract. They covered overview and detail sheets, road and contour rendering, interrupted writes, navigation and trail storage.
+- **Editor and media** — Offline browser tests covered channel and zone edits, menu placement, older firmware imports and a simulated radio write and read. Startup photo tests compared every displayed pixel with the expected scaled picture in all three modes.
+- **Other features** — Earlier tests covered seven mode colors, Mini TEXT acknowledgments and P25 location packet encoding and decoding.
 
 Physical LCD readability, GPS performance, RF behavior, and interoperability with T-REX proprietary or encrypted beacons still require hardware testing.
 
@@ -190,4 +233,6 @@ Physical LCD readability, GPS performance, RF behavior, and interoperability wit
 
 Blue Angel builds on the DM32-nxdn-p25 multimode project, RadioFoundry, and the UV-5R Mini N40 work. T-REX inspired the map and display workflows. The Blue Angel integration uses GPL-3.0-or-later. RadioFoundry and other bundled components retain their respective licenses. OpenStreetMap contributors provide the underlying street and trail data.
 
-[Project license](LICENSE) · [Component licenses](LICENSES/) · [Original upstream README](README-upstream.md) · [DM32-nxdn-p25](https://github.com/donttellmeimcute/DM32-nxdn-p25) · [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry) · [T-REX](https://t-rex-website.onrender.com/index.html) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+The [source archive](DM32UV-Blue-Angel-M10-source.tar.gz) includes the upstream README in `radio/README.md` and component licenses in `radio/LICENSES/`.
+
+[Project license](LICENSE) · [DM32-nxdn-p25](https://github.com/donttellmeimcute/DM32-nxdn-p25) · [RadioFoundry](https://github.com/RadioFoundry/RadioFoundry) · [T-REX](https://t-rex-website.onrender.com/index.html) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
