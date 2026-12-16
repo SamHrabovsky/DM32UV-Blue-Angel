@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-# Blue Angel M7 for the Baofeng DM-32UV
+# Blue Angel M8 for the Baofeng DM-32UV
 
-M7 opens and previews map files in one step, verifies the map directory after writing, and fits the saved map when you open it on the radio. The ZIP includes the DM-32UV firmware, Mini_Media, and the matching source archive.
+M8 restores full-color startup photos in day and night modes and displays each picture at its encoded dimensions. The ZIP includes the DM-32UV firmware, Mini_Media, and the matching source archive.
 
 ## Choose day, night, or mode colors
 
@@ -11,7 +11,7 @@ In **Mini_Media → Radio programming → Display**, choose the display mode. In
 
 ## Build and program a map
 
-1. Open the M7 **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio** and save a backup. Open **Maps** and leave **Map slot** on **Overview** for your first map.
+1. Open the M8 **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio** and save a backup. Open **Maps** and leave **Map slot** on **Overview** for your first map.
 2. Choose **Open map file** and select your existing M6 **.bamap**, an **.osm.pbf** regional extract, or a **.geojson** or **.json** geographic file. Mini_Media finds the area, prepares the sheet, and shows the roads and trails in the preview. You can pan or zoom, then choose **Fit map** to see the whole sheet again.
 3. Choose **Write to radio** on the Maps screen. Confirm the write and wait for verification to finish. On the DM-32UV, open **Tools → Map**. The radio opens centered on the saved map even indoors or with a GPS fix outside its coverage.
 
@@ -29,7 +29,7 @@ Press **OK** to choose a heard station, an uploaded landmark, or a saved mark. W
 
 The map shows up to eight recently heard stations with positions. For analog APRS and DMR GPS, use the radio’s existing APRS and Position settings. For conventional P25, **Maps → P25 position reporting** enables an interval from 15 seconds to 5 minutes. Select the active P25 channel or a dedicated programmed conventional P25 channel. The P25 engine must be listening on idle conventional P25 for automatic P25 reports. The option defaults to **Off**. Reports use unconfirmed Phase 1 packet data with location SAP 48 and a checksummed NMEA sentence. The radio skips protected P25 channels for these clear location reports. T-REX proprietary beacon, encrypted location and map-file interoperability have not been established.
 
-With GPS enabled, M7 logs movement in a rolling trail of up to 224 points. A partial trail block is checkpointed about once per minute as you move. **Read from Radio → Maps → Export trail GPX** exports the saved trail. Use **Export GPX** or **Export CSV** in Landmarks for programmed waypoints.
+With GPS enabled, M8 logs movement in a rolling trail of up to 224 points. A partial trail block is checkpointed about once per minute as you move. **Read from Radio → Maps → Export trail GPX** exports the saved trail. Use **Export GPX** or **Export CSV** in Landmarks for programmed waypoints.
 
 The requested display and navigation behaviors were implemented from the demonstrations and project description. Map data is © OpenStreetMap contributors. [T-REX project](https://t-rex-website.onrender.com/index.html) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
 
@@ -39,13 +39,13 @@ On the Home screen, **Down** selects the next channel in the zone’s programmed
 
 ## Set the boot image duration
 
-1. Install M7, then open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, select **Read from Radio** or open a saved codeplug.
+1. Install M8, then open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, select **Read from Radio** or open a saved codeplug.
 2. Go to **Settings menu → Boot image duration**. Choose **Skip image** or **0.5 to 10 seconds** in half-second increments. The default is **1 second**. The **Set boot image duration** button under **Firmware media** opens the same setting.
 3. Select **Write to Radio** and power-cycle the radio to see the change. **Save → Codeplug File (.bin)** keeps it in a file for later. You can change the duration without flashing the firmware again.
 
 ## Move a Tools action to the main menu
 
-1. Install the included M7 firmware on the DM-32UV and open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio**, or choose **Open File** for an existing codeplug.
+1. Install the included M8 firmware on the DM-32UV and open **Mini_Media.html** in desktop Chrome or Edge. Under **Radio programming**, choose **Read from Radio**, or choose **Open File** for an existing codeplug.
 2. Open **Settings menu**. Under **Main menu**, select **Mini TEXT** or another action in **Inside Tools** and click **Move to main menu**. If Mini TEXT currently appears only inside Messages, use **Show Mini TEXT in → Main menu**.
 3. Select an action in **On the main menu** and use **Move up** or **Move down** to order the moved actions. **Move back to Tools** returns it to Tools. **Undo** and **Redo** also work.
 4. Choose **Write to Radio** to apply the layout, or **Save → Codeplug File (.bin)** to keep a copy. On the radio, open the main menu and scroll past **Settings**. The first three moved actions also open with **8**, **9** and **0**.
@@ -62,13 +62,13 @@ Existing codeplugs keep their M3 choices until edited. Moving Mini TEXT with the
 
 ## Before installing
 
-| Feature | What M7 provides |
+| Feature | What M8 provides |
 | --- | --- |
 | Digital voice | D-STAR DV simplex, M17 with Codec 2, YSF C4FM V/D-1, DN and VW, conventional NXDN48 and NXDN96, P25 Phase 1 conventional and trunked operation, and DMR voice, contacts and talkgroups. D-STAR and M17 are experimental upstream. YSF voice and P25 trunking still need on-air checks on this build. |
 | Analog | FM voice, CTCSS/DCS, channel and VFO scanning, broadcast FM, and receive-only AM including aviation. |
 | DM-32UV controls | The DM-32UV menus, programmable keys, GPS/APRS and radio programming interface come from the multimode project. Factory key assignments and saved codeplugs can differ. |
 | Programmable storage | Up to 1,024 channels, 68 zones and 1,024 editable contacts. The callsign lookup database is separate. Baofeng advertises 4,000 channels, 250 zones and 50,000 digital contacts for factory firmware. |
-| Other factory functions | M7 has no established equivalent for the ten-hour recorder, fall alarm or automatic NOAA weather alert. DMR replay handles recent audio. Factory feature parity is incomplete. |
+| Other factory functions | M8 has no established equivalent for the ten-hour recorder, fall alarm or automatic NOAA weather alert. DMR replay handles recent audio. Factory feature parity is incomplete. |
 | Mini differences | Mini TEXT keeps 12 recent entries, compared with 256 on N40. Text transmissions use the DM-32UV's lowest calibrated power. The fresh display setting dims after 5 seconds and turns off after 10. The DM-32UV uses its own keypad layout, battery display and channel editor. |
 
 Use the factory firmware if you need the recorder, fall alarm, weather alerts or full factory codeplug capacity. The upstream project keeps D-STAR in this configuration with the embedded HTTP service and single-frequency repeater switched off. [Factory specifications](https://www.baofengradio.com/products/dm-32uv) · [Multimode firmware and current RF test notes](https://github.com/donttellmeimcute/DM32-nxdn-p25/tree/9869ba4dbf5add101c35e22b0d339fbf16e04f46)
@@ -76,9 +76,9 @@ Use the factory firmware if you need the recorder, fall alarm, weather alerts or
 ## Install on a DM-32UV
 
 1. Save the factory codeplug and a full backup for this specific radio. Keep the backup and the original firmware on your computer. Check the radio model and hardware revision against the flasher's identification.
-2. Open the flasher in desktop Chrome or Edge, select **Baofeng DM-32UV**, and choose **Use my own firmware build**. Select `DM32UV-Blue-Angel-M7.bin` from the extracted package. Use the file's SHA-256 in `SHA256SUMS.txt` to verify the original download. [DM-32UV web flasher](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/flash/index.html)
+2. Open the flasher in desktop Chrome or Edge, select **Baofeng DM-32UV**, and choose **Use my own firmware build**. Select `DM32UV-Blue-Angel-M8.bin` from the extracted package. Use the file's SHA-256 in `SHA256SUMS.txt` to verify the original download. [DM-32UV web flasher](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/flash/index.html)
 3. Follow the flasher's backup and codec steps. The package contains a codec-free application. Keep the DM-32UV's own AMBE codec or let the flasher extract the matching codec from your factory file. Digital modes that use AMBE need that step for voice.
-4. On first boot, check the build ID **9869ba4d-Mini7** in the radio information. To activate the theme on an existing setup, choose **Blue Angel** under **Settings → Display → Visual style**, with the dark theme and default accent. A previously installed custom startup picture takes priority.
+4. On first boot, check the build ID **9869ba4d-Mini8** in the radio information. To activate the theme on an existing setup, choose **Blue Angel** under **Settings → Display → Visual style**, with the dark theme and default accent. A previously installed custom startup picture takes priority.
 5. Program DM-32UV channels, zones, contacts and talkgroups in Mini_Media under **Radio programming**. For recovery, use the flasher's restore option with this radio's saved backup. [DM-32UV codeplug editor](https://donttellmeimcute.github.io/dm32-web-cps-flasher/en/codeplug/)
 
 ## Exchange a text with the Mini
@@ -92,9 +92,16 @@ Use the factory firmware if you need the recorder, fall alarm, weather alerts or
 
 ## Change the startup photo or sounds
 
-Select **Firmware media** in Mini_Media and open the original M7 binary. You can import a personalized M1 through M7 binary or a supported UV-5R Mini image. You can also select an individual photo or audio file. **Save DM-32UV firmware** downloads a personalized application binary. The radio programming section saves a separate codeplug file.
+**Use your own photo.** With M8 installed, open the matching **Mini_Media.html** in desktop Chrome or Edge. Choose **Radio programming → Read from Radio**, open the **Radio** tab, and choose the original PNG, JPEG or WebP under **Startup image**. The preview shows the encoded dimensions and colors. Choose **Write to Radio**, wait for verification, and power-cycle. You can change the photo again without reflashing.
 
-The slots hold a startup photo, a startup sound, four keypad sounds, incoming and delivered text sounds, and four FM roger tones. Local recordings are resampled to 4 kHz to fit the program flash. Choose **Key sound** or **FM roger** inside Mini TEXT. The channel's programmed signaling takes priority over the default FM roger setting.
+**Use the built-in Blue Angel photo.** If an older codeplug photo is installed, go to the same **Startup image** field and choose **Restore built-in startup screen**, then write the codeplug to the radio. Select the **Blue Angel** visual style and set **Boot image duration** above zero.
+
+**Personalize a firmware file.** Open **Firmware media**, select the original M8 binary, choose **Startup photo**, and open your source picture. Select **Save DM-32UV firmware** and install the personalized binary. A programmed codeplug startup image takes precedence. M8 Mini_Media can import media from a personalized M1–M8 binary or a supported UV-5R Mini image. For an older personalized photo, import the original picture again for the best detail.
+
+The radio centers the photo at its encoded size and preserves its proportions and color in day and night modes. The stock photo uses its original 128 × 128 pixels. New pictures can occupy up to 220 × 260 pixels if they compress into the slot. Detailed photographs may have smaller encoded dimensions. The preview shows the result before you write.
+
+The other media slots hold a startup sound, four keypad sounds, incoming and delivered text sounds, and four FM roger tones. Local recordings are resampled to 4 kHz to fit program flash. Choose **Key sound** or **FM roger** inside Mini TEXT.
+
 
 ## Source and verification
 
@@ -104,4 +111,4 @@ The software tests check N40 packet bytes, 126 simulated receive conditions, dam
 
 M5 tests exercised all 11 Tools actions, standalone Mini TEXT and the native Messages inbox. The tests covered numbered shortcuts, a long press on Scan, the RX past bands toggle, an empty Tools menu and malformed menu data. Offline Chrome tests covered moving actions in both directions, reordering them, undo and redo, saving and reopening files, and a simulated DM-32UV write and read. The M5 host tests also checked wraparound using nonconsecutive channel numbers, menu arrows, the encoder, VFO, dual watch, and all 21 boot image choices. The editor tests carried a 3.5-second setting through a saved file and a simulated radio. 
 
-M7 checks exercise a real regional OSM PBF, the overview and detail map binary formats, contour geometry, waypoints, trace export, malformed files, palette preferences and simulated radio programming. A host run of the production map code draws both sheets and checks GPS marks, navigation persistence, peer updates and damaged map handling. P25 packet tests check the NAC, source ID, NMEA position and CRC across the actual trellis encoder and decoder. Over-the-air interoperability and physical LCD/GPS behavior still need a DM-32UV hardware test.
+The M8 photo tests cover native-size drawing, color in all three display modes, firmware media, codeplug photos, and importing older media. Map checks exercise a real regional OSM PBF, the overview and detail map binary formats, contour geometry, waypoints, trace export, malformed files, palette preferences and simulated radio programming. A host run of the production map code draws both sheets and checks GPS marks, navigation persistence, peer updates and damaged map handling. P25 packet tests check the NAC, source ID, NMEA position and CRC across the actual trellis encoder and decoder. Over-the-air interoperability and physical LCD/GPS behavior still need a DM-32UV hardware test.
