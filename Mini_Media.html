@@ -790,7 +790,7 @@ header.workhead{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-
 <label for="asset">Replacement file</label><input id="asset" type="file">
 <p id="limit"></p><canvas id="preview" width="128" height="128" hidden></canvas><audio id="listen" controls hidden></audio>
 <p><button type="button" id="restore">Restore this slot</button> <button type="button" id="save">Save DM-32UV firmware</button></p>
-</fieldset><output id="status" aria-live="polite">Open the original M1 through M9 firmware to change its media.</output></form></section>
+</fieldset><output id="status" aria-live="polite">Open the original M1 through M10 firmware to change its media.</output></form></section>
 <script>
 // SPDX-License-Identifier: GPL-3.0-or-later
 function crc16(data, init = 0) {
@@ -984,9 +984,9 @@ function mediaWav(data, roger) {
 }
 
 
-const releases = [{"name":"M1","sha":"32c6a067700b9a245a4d069596548bacac61d9962fc25af2ff8e05b87c31d809","normalized":"0abd31ecd5886cee90f00d8ab6f60d8b6bf7c7d72905ade66f3ccd0cb64f1def","art":801920,"bank":664368,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":885880},{"name":"M2","sha":"5ffac533a4dc78c9007c391733598240165a6f364bfeca5b61211776e101e9cc","normalized":"0dcc215c96f188c60e85cd928cde41c1bee70c5bc41960830f133c03310759e2","art":802444,"bank":664892,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":886404},{"name":"M3","sha":"3dc31b14d9891f039226016ae77d658518df82b3937bff992f0140d05cd9638e","normalized":"d923a916265c70a746ed68c2e993fa11c4c879b452d16d39cc808b58fe8505d2","art":802632,"bank":665076,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":886592},{"name":"M4","sha":"d14b4f993e7ea5d3469599c489dc6b616dfece0d9a0a22cec781fd393ced1818","normalized":"0ebd98793ce65190c8abc469ba6947ee537838fe949e502bf4c4128525055f9b","art":803152,"bank":665668,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":887112},{"name":"M5","sha":"215e2464f2eaa0ecb878059d4005777e491596852c1f6bcb11913a8fc640f681","normalized":"1b025f8b53ab93a9510fa68216e92c44c8425091e7c89dbf85a72e5333e59208","art":803292,"bank":665808,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":887252},{"name":"M6","sha":"d4f6633bc0be773ea78ebcffdbc166ebfd352c9390f1cc27a6d8721b5247fcf2","normalized":"c46d0f5167fbd32dc04605a7c0183a327ac9b1eabeae17401922c2bd34da6f45","art":812160,"bank":674340,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":896120},{"name":"M7","sha":"e051ef93feb22e4d8d059999e711d76f23379ff3a47e17ec067733e2d4489d88","normalized":"3c455be44f42dbb918c81e32efb4624934766120f0848d2f32cf1fd6a39b6ae1","art":812256,"bank":674436,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":896216},{"name":"M8","sha":"c0762d208ea6f46088a831a6c99d250b7c73f215b62109699beb6a2711381337","normalized":"ec6ff68399f20780d3cbe6764e6d3920e6cd4d6bafade40dca4b9ce8dd34467c","art":813708,"bank":675888,"artSha":"5dcef59d5f117a48d68abc4ab6042b07459b3a45251b0c00c748054f7cb0c3cc","size":897684},{"name":"M9","sha":"bd14591985d8429a5b56f48058e323b5af118ad9f9075d099abfdcfe7ac1ba19","normalized":"58567327ab40c47a651ea5fb64fa7f3dd204cab120fefb67755e74c3c0a42f7a","art":814096,"bank":676276,"artSha":"5dcef59d5f117a48d68abc4ab6042b07459b3a45251b0c00c748054f7cb0c3cc","size":898072}];
+const releases = [{"name":"M1","sha":"32c6a067700b9a245a4d069596548bacac61d9962fc25af2ff8e05b87c31d809","normalized":"0abd31ecd5886cee90f00d8ab6f60d8b6bf7c7d72905ade66f3ccd0cb64f1def","art":801920,"bank":664368,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":885880},{"name":"M2","sha":"5ffac533a4dc78c9007c391733598240165a6f364bfeca5b61211776e101e9cc","normalized":"0dcc215c96f188c60e85cd928cde41c1bee70c5bc41960830f133c03310759e2","art":802444,"bank":664892,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":886404},{"name":"M3","sha":"3dc31b14d9891f039226016ae77d658518df82b3937bff992f0140d05cd9638e","normalized":"d923a916265c70a746ed68c2e993fa11c4c879b452d16d39cc808b58fe8505d2","art":802632,"bank":665076,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":886592},{"name":"M4","sha":"d14b4f993e7ea5d3469599c489dc6b616dfece0d9a0a22cec781fd393ced1818","normalized":"0ebd98793ce65190c8abc469ba6947ee537838fe949e502bf4c4128525055f9b","art":803152,"bank":665668,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":887112},{"name":"M5","sha":"215e2464f2eaa0ecb878059d4005777e491596852c1f6bcb11913a8fc640f681","normalized":"1b025f8b53ab93a9510fa68216e92c44c8425091e7c89dbf85a72e5333e59208","art":803292,"bank":665808,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":887252},{"name":"M6","sha":"d4f6633bc0be773ea78ebcffdbc166ebfd352c9390f1cc27a6d8721b5247fcf2","normalized":"c46d0f5167fbd32dc04605a7c0183a327ac9b1eabeae17401922c2bd34da6f45","art":812160,"bank":674340,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":896120},{"name":"M7","sha":"e051ef93feb22e4d8d059999e711d76f23379ff3a47e17ec067733e2d4489d88","normalized":"3c455be44f42dbb918c81e32efb4624934766120f0848d2f32cf1fd6a39b6ae1","art":812256,"bank":674436,"artSha":"fb7c2858eacd3ee788ff5cc608046fe16b04d67280f9034ac214ada10baf19cd","size":896216},{"name":"M8","sha":"c0762d208ea6f46088a831a6c99d250b7c73f215b62109699beb6a2711381337","normalized":"ec6ff68399f20780d3cbe6764e6d3920e6cd4d6bafade40dca4b9ce8dd34467c","art":813708,"bank":675888,"artSha":"5dcef59d5f117a48d68abc4ab6042b07459b3a45251b0c00c748054f7cb0c3cc","size":897684},{"name":"M9","sha":"bd14591985d8429a5b56f48058e323b5af118ad9f9075d099abfdcfe7ac1ba19","normalized":"58567327ab40c47a651ea5fb64fa7f3dd204cab120fefb67755e74c3c0a42f7a","art":814096,"bank":676276,"artSha":"5dcef59d5f117a48d68abc4ab6042b07459b3a45251b0c00c748054f7cb0c3cc","size":898072},{"name":"M10","sha":"f4d55f0d78152ef0778ab032e24b7613908ea0d5d8a85e68ce1a64feaf05cbd7","normalized":"5e80cf29c7bd2799ba4f4cdc5b96c70260b5afc23a79df5636f73196baa334cf","art":814736,"bank":676840,"artSha":"5dcef59d5f117a48d68abc4ab6042b07459b3a45251b0c00c748054f7cb0c3cc","size":898712}];
 let release, Photo, bootCodec;
-const modern = r => /^M[89]$/.test(r.name);
+const modern = r => /^M(?:[89]|10)$/.test(r.name);
 function mediaAreas(a,b){return [[a+16,8216],[b+16,14],[b+32,31200]];}
 async function identifyPrior(bytes){
   for(const r of releases){
@@ -995,7 +995,7 @@ async function identifyPrior(bytes){
     for(const [offset,n] of mediaAreas(r.art,r.bank))probe.fill(0,offset,offset+n);
     if(await mediaHash(probe)===r.normalized)return r;
   }
-  throw Error("Choose a Blue Angel M1 through M9 image with its original firmware code.");
+  throw Error("Choose a Blue Angel M1 through M10 image with its original firmware code.");
 }
 const $ = id => document.getElementById(id);
 const sameBytes = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i]);
@@ -1072,7 +1072,7 @@ async function refresh(){
   $("listen").pause();$("listen").hidden=true;if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null;}
   if(!edited)return;
   const [at]=range(i),v=mediaView(edited);
-  if(!i && modern(release)){Photo.paintPhoto($("preview"),Photo.decodePhoto(edited.subarray(at,at+8216)),release.name==="M9"?260:0);return;}
+  if(!i && modern(release)){Photo.paintPhoto($("preview"),Photo.decodePhoto(edited.subarray(at,at+8216)),release.name==="M8"?0:260);return;}
   if(!i){$("preview").width=$("preview").height=128;let ctx=$("preview").getContext("2d"),im=ctx.createImageData(128,128);
     for(let k=0;k<16384;k++){let b=edited[at+24+(k>>>1)],color=rgb(v.getUint16(at+2*((b>>(k%2?0:4))&15),true));im.data.set([...color,255],4*k);}
     ctx.putImageData(im,0,0);return;}
@@ -1088,7 +1088,7 @@ async function action(fn){$("base").disabled=true;$("editing").disabled=true;
   try{Photo??=await import("dm32/editor/photo8.js");bootCodec??=await import("dm32/codeplug/bootimage.js");await fn();await refresh();}catch(e){$("status").textContent=e.message;}finally{$("base").disabled=false;$("editing").disabled=!base;}}
 $("base").onchange=()=>action(async()=>{base=edited=null;const file=$("base").files[0];if(!file)return;
   const b=new Uint8Array(await file.arrayBuffer());const digest=await mediaHash(b);release=releases.find(r=>r.sha===digest);
-  if(!release)throw Error("Choose an original Blue Angel M1 through M9 firmware binary.");
+  if(!release)throw Error("Choose an original Blue Angel M1 through M10 firmware binary.");
   art=mediaFind(b,new TextEncoder().encode("DM32ANGELPHOTO01"));bank=mediaFind(b,new TextEncoder().encode("DM32ANGELMEDIA01"));
   if(art<0||bank<0||mediaView(b).getUint16(bank+30,true)!==1)throw Error("Unrecognized media layout.");
   base=b;edited=b.slice();$("status").textContent="Ready.";});
